@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان المنهج الكامل (100 سؤال) - الصف الخامس الابتدائي | Hamdi Codes</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-light: #1a3660;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      padding: 18px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 35, 66, 0.08);
+      border-top: 4px solid var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .input-group {
+      margin: 18px 0;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      background: #c5a028;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+      margin-top: 12px;
+      font-size: 1.05rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1da851;
+    }
+
+    .info-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--navy);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      border-right: 5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(15, 35, 66, 0.25);
+    }
+
+    .timer-badge {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      background: rgba(255,255,255,0.2);
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-title {
+      font-weight: bold;
+      font-size: 1.03rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--navy);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .options label:hover {
+      border-color: var(--navy);
+      background: #f1f5f9;
+    }
+
+    .options input[type="radio"] {
+      accent-color: var(--navy);
+      transform: scale(1.2);
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .score-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+
+    .time-summary {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--gold);
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .mistake-item {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-right: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mistake-item p {
+      margin: 4px 0;
+    }
+
+    .user-ans {
+      color: var(--danger);
+      font-weight: bold;
+    }
+
+    .correct-ans {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>سلسلة Hamdi Codes التعليمية</h1>
+    <p>الامتحان التفاعلي الشامل على المنهج كاملاً (100 سؤال) - تكنولوجيا المعلومات والاتصالات | الصف الخامس الابتدائي (الترم الأول)</p>
+  </header>
+
+  <div class="container">
+
+    <!-- شاشة البداية -->
+    <div id="startScreen" class="card">
+      <h2 style="margin-top: 0; color: var(--navy);">أهلاً بك يا بطل في امتحان المنهج الكامل!</h2>
+      <p>يغطي هذا الامتحان <strong>الوحدة الأولى والثانية كاملة (12 درساً)</strong>، ويتكون من <strong>100 سؤال</strong> متنوع (اختيار من متعدد + صح وخطأ).</p>
+      <ul style="color: var(--muted); padding-right: 20px;">
+        <li>يتم حساب <strong>المدة الزمنية المستغرقة</strong> بدقة من لحظة بدء الامتحان وحتى التسليم.</li>
+        <li>لن تظهر الدرجة أو الأخطاء إلا بعد الانتهاء تماماً من الامتحان والضغط على زر التسليم.</li>
+        <li>بعد ظهور النتيجة ستظهر لك <strong>قائمة كاملة بجميع الأخطاء</strong> مع توضيح إجابتك والإجابة الصحيحة، وزر مباشر لإرسال الدرجة والوقت عبر واتساب إلى أ / محمد حمدي.</li>
+      </ul>
+      <div class="input-group">
+        <label for="studentName">اكتب اسمك بالكامل (ثلاثي):</label>
+        <input type="text" id="studentName" placeholder="مثال: أحمد محمد علي" />
+      </div>
+      <button class="btn btn-gold" onclick="startExam()">ابدأ الامتحان الآن (100 سؤال)</button>
+    </div>
+
+    <!-- شاشة الامتحان -->
+    <div id="examScreen" class="hidden">
+      <div class="info-bar">
+        <div>الطالب: <strong id="displayStudentName"></strong></div>
+        <div>المجاب: <strong id="answeredCount">0</strong> / <strong>100</strong></div>
+        <div>الوقت: <span class="timer-badge" id="timer">00:00</span></div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+
+      <form id="quizForm" class="card">
+        <div id="questionsContainer"></div>
+        <button type="submit" class="btn btn-gold" style="margin-top: 10px; font-size: 1.1rem;">
+          إنهاء الامتحان وعرض النتيجة والأخطاء
+        </button>
+      </form>
+    </div>
+
+    <!-- شاشة النتيجة -->
+    <div id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="score-box">
+          <div style="font-size: 1.1rem;">نتيجة الطالب: <strong id="resStudentName"></strong></div>
+          <div class="score-number" id="resScore">0 / 100</div>
+          <div id="resPercent" style="font-size: 1.2rem; margin-bottom: 6px;"></div>
+          <div id="resGrade" style="font-size: 1.1rem; color: var(--gold-light); margin-bottom: 6px;"></div>
+          <div class="time-summary" id="resTime"></div>
+        </div>
+
+        <a id="whatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+          إرسال الدرجة والزمن عبر واتساب إلى أ / محمد حمدي (01144800704)
+        </a>
+        <button class="btn" style="margin-top: 10px;" onclick="location.reload()">
+          إعادة الامتحان مرة أخرى
+        </button>
+      </div>
+
+      <div id="mistakesCard" class="card">
+        <h3 style="margin-top: 0; color: var(--navy);">مراجعة الأخطاء:</h3>
+        <div id="mistakesContainer"></div>
+      </div>
+    </div>
+
+    <footer>
+      إعداد وتصميم: <strong>أ / محمد حمدي حسان</strong> | سلسلة Hamdi Codes | للتواصل: <strong>01144800704</strong>
+    </footer>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201144800704";
+
+    const questions = [
+      // ==================== الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا (50 سؤالاً) ====================
+      // الدرس الأول: الأجهزة الملحقة بالحاسب الآلي (9 أسئلة)
+      { lesson: "و1 - الدرس 1", q: "يربط جهاز الحاسب الآلي بجهاز الموجه (الراوتر) كابل:", options: ["HDMI", "الإيثرنت (Ethernet)", "البلوتوث", "ذاكرة الفلاش"], answer: 1 },
+      { lesson: "و1 - الدرس 1", q: "يُعد محرك ........... أسرع من القرص الصلب التقليدي (HDD) لأنه يتصل مباشرة بمنافذ الحاسب:", options: ["الماسح الضوئي", "القرص الصلب الخارجي", "الطابعة", "لوحة المفاتيح"], answer: 1 },
+      { lesson: "و1 - الدرس 1", q: "تعتبر ........... هي أصغر وحدة بيانات:", options: ["بايت (Byte)", "كيلوبايت (KB)", "بت (Bit)", "ميجابايت (MB)"], answer: 2 },
+      { lesson: "و1 - الدرس 1", q: "البايت الواحد (1 Byte) يساوي ........... بت (Bit) ويمثل حرفاً واحداً:", options: ["4", "8", "16", "1024"], answer: 1 },
+      { lesson: "و1 - الدرس 1", q: "وحدة القياس التي تُستخدم لقياس سرعة الشبكة أو الاتصال بالإنترنت هي:", options: ["Hz", "GB", "Mbps", "TB"], answer: 2 },
+      { lesson: "و1 - الدرس 1", q: "وحدة القياس (Hz) هيرتز تُستخدم لقياس:", options: ["مساحة التخزين", "سرعة المعالج", "حجم الصورة", "سرعة الطابعة"], answer: 1 },
+      { lesson: "و1 - الدرس 1", q: "يُستخدم كابل HDMI لنقل الصوت والفيديو بين الأجهزة.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 1", q: "إذا كانت مكالمتك المرئية ضعيفة الجودة، فإن الحل المقترح هو استخدام اتصال سلكي بدلاً من اللاسلكي.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 1", q: "ذاكرة الفلاش (مثل USB أو SSD) بطيئة جداً لأنها تحتوي على أجزاء متحركة.", options: ["صح", "خطأ"], answer: 1 },
+
+      // الدرس الثاني: الشبكات وأنواعها (9 أسئلة)
+      { lesson: "و1 - الدرس 2", q: "مجموعة من الأشخاص أو الأجهزة المتصلة بهدف مشترك تُسمى:", options: ["الشبكة", "الفأرة", "الكابل", "الطابعة"], answer: 0 },
+      { lesson: "و1 - الدرس 2", q: "عند توصيل أجهزة الحاسب الآلي معاً داخل منزل أو مكتب صغير تتكون شبكة:", options: ["عالمية", "محلية (LAN)", "مفتوحة عامة", "إنترانت عالمية"], answer: 1 },
+      { lesson: "و1 - الدرس 2", q: "شبكة ........... تربط أجهزة الحاسب الآلي ومستخدميها في مختلف أنحاء العالم:", options: ["المغلقة", "الإنترنت", "الإنترانت", "المحلية"], answer: 1 },
+      { lesson: "و1 - الدرس 2", q: "شبكة ........... يقتصر استخدامها على الأشخاص الذين تربطهم علاقة عمل في مؤسسة معينة:", options: ["الإنترنت (Internet)", "الإنترانت (Intranet)", "الشبكة العنكبوتية (www)", "بنك المعرفة"], answer: 1 },
+      { lesson: "و1 - الدرس 2", q: "شبكة معمل الحاسب الآلي بالمدرسة تُعد مثالاً على الشبكة:", options: ["المفتوحة (Open Network)", "المغلقة (Closed Network)", "العالمية", "اللاسلكية العامة"], answer: 1 },
+      { lesson: "و1 - الدرس 2", q: "الجهاز الذي يربط جهاز الكمبيوتر بمزود خدمة الإنترنت (ISP) هو:", options: ["الماسح الضوئي", "الراوتر (جهاز التوجيه)", "الميكروفون", "الفأرة"], answer: 1 },
+      { lesson: "و1 - الدرس 2", q: "تُعد الشبكة العنكبوتية العالمية (www) جزءاً من شبكة الإنترنت.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 2", q: "موقع بنك المعرفة المصري (EKB) متاح بالمجان لجميع المصريين عبر الإنترنت.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 2", q: "يُرمز لمزود خدمة الإنترنت بالاختصار LAN.", options: ["صح", "خطأ"], answer: 1 },
+
+      // الدرس الثالث: أنظمة التواصل الذكية (8 أسئلة)
+      { lesson: "و1 - الدرس 3", q: "تستخدم البنوك شبكات ........... لمشاركة المعلومات الخاصة بها بأمان:", options: ["مفتوحة (Open networks)", "مغلقة (Closed networks)", "مواقع التواصل", "الألعاب"], answer: 1 },
+      { lesson: "و1 - الدرس 3", q: "يُسمى التسوق عبر الإنترنت بـ:", options: ["إنترنت الأشياء", "التجارة الإلكترونية", "البلوتوث", "قارئات الشاشة"], answer: 1 },
+      { lesson: "و1 - الدرس 3", q: "لنقل البيانات لاسلكياً بين الأجهزة المحمولة على مسافات قصيرة نستخدم تقنية:", options: ["HDMI", "البلوتوث", "الإيثرنت", "الماسح الضوئي"], answer: 1 },
+      { lesson: "و1 - الدرس 3", q: "تساعد برامج قارئات الشاشة وطريقة برايل في أداء الواجبات لـ:", options: ["ضعاف السمع", "ضعاف البصر", "المعلمين فقط", "الرياضيين"], answer: 1 },
+      { lesson: "و1 - الدرس 3", q: "تمنح ........... الأشخاص ذوي الهمم مزيداً من الاستقلالية وزيادة ثقتهم بأنفسهم:", options: ["الماسحات الضوئية", "شبكات الحاسب الآلي", "الطابعات", "الأسلاك"], answer: 1 },
+      { lesson: "و1 - الدرس 3", q: "إنترنت الأشياء (IoT) يتيح ربط الأجهزة الرقمية بالإنترنت عبر الواي فاي للتحكم فيها.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 3", q: "تقنية البلوتوث تُستخدم لنقل البيانات على مسافات طويلة جداً بين الدول.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و1 - الدرس 3", q: "تساعد قارئات الشاشة ضعاف البصر في كتابة الأبحاث بسهولة.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس الرابع: مشكلات الاتصال بالإنترنت وخطوات حلها (8 أسئلة)
+      { lesson: "و1 - الدرس 4", q: "الخطوة الأولى من خطوات اكتشاف المشكلات وحلها هي:", options: ["طلب المساعدة", "تحديد المشكلة", "المراجعة", "تجربة الحلول"], answer: 1 },
+      { lesson: "و1 - الدرس 4", q: "الخطوة الثانية من خطوات اكتشاف المشكلات وحلها هي:", options: ["التخطيط للحلول (دراسة الحلول المحتملة)", "طلب المساعدة", "المراجعة", "إغلاق الجهاز"], answer: 0 },
+      { lesson: "و1 - الدرس 4", q: "من الحلول المقترحة في حالة بطء المتصفح (محرك البحث):", options: ["شراء طابعة جديدة", "فحص إشارة الواي فاي وتحديث التطبيقات", "تغيير لوحة المفاتيح", "شراء شاشة جديدة"], answer: 1 },
+      { lesson: "و1 - الدرس 4", q: "من الحلول المقترحة لحل مشكلة بطء الحاسب الآلي عند فتح تطبيق ما:", options: ["إعادة تشغيل الحاسب وحذف التطبيقات غير المرغوبة", "تغيير كابل الشاشة", "شراء فأرة جديدة", "فحص إشارة الواي فاي فقط"], answer: 0 },
+      { lesson: "و1 - الدرس 4", q: "إذا لم تتوصل إلى حل للمشكلة بعد تجربة الحلول الممكنة، فإن الخطوة الأخيرة هي:", options: ["تجاهل المشكلة", "إتلاف الجهاز", "طلب المساعدة من معلمك أو أسرتك", "سؤال شخص مجهول"], answer: 2 },
+      { lesson: "و1 - الدرس 4", q: "أحد الحلول المقترحة لحل مشكلة بطء الحاسب الآلي هو التحقق من الاتصال بالواي فاي فقط.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و1 - الدرس 4", q: "أحد الحلول المحتملة لانقطاع الإنترنت هو تجربة كابل إيثرنت (Ethernet) جديد أو إعادة تشغيل الراوتر.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 4", q: "اتباع خطوات محددة لحل المشكلات يساعدك على إيجاد الحلول بشكل أسرع.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس الخامس: الملفات الرقمية وكيفية التعامل معها (8 أسئلة)
+      { lesson: "و1 - الدرس 5", q: "الجهاز الذي يُستخدم لإدخال الصور والمستندات الورقية إلى الحاسب الآلي هو:", options: ["الميكروفون", "الماسح الضوئي (Scanner)", "السماعة", "الشاشة"], answer: 1 },
+      { lesson: "و1 - الدرس 5", q: "المكان الرئيسي لحفظ الملفات داخل الحاسب الآلي ويتميز بمساحة تخزينية كبيرة جداً هو:", options: ["الميكروفون", "القرص الصلب (Hard Disk Drive)", "لوحة المفاتيح", "كاميرا الويب"], answer: 1 },
+      { lesson: "و1 - الدرس 5", q: "استخدام ذاكرة فلاش (Flash Memory) مجهولة المصدر قد يعرض جهازك وبياناتك لـ:", options: ["زيادة السرعة", "الفيروسات وسرقة المعلومات", "إصلاح الطابعة", "حماية الجهاز"], answer: 1 },
+      { lesson: "و1 - الدرس 5", q: "لإنشاء مجلد جديد (Folder) نضغط بزر الفأرة الأيمن في مكان فارغ ثم نختار:", options: ["حذف (Delete)", "جديد (New) ← مجلد (Folder)", "طباعة (Print)", "نسخ (Copy)"], answer: 1 },
+      { lesson: "و1 - الدرس 5", q: "لتثبيت اسم المجلد الجديد بعد كتابته نضغط على مفتاح ........... من لوحة المفاتيح:", options: ["Delete", "Enter", "Esc", "Shift"], answer: 1 },
+      { lesson: "و1 - الدرس 5", q: "المجلد الرئيسي لا يمكن أن يحتوي على مجلد فرعي داخله.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و1 - الدرس 5", q: "تعتبر ذاكرة الفلاش والقرص الصلب من طرق حفظ وتخزين المعلومات.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و1 - الدرس 5", q: "نستخدم المجلدات (Folders) لتنظيم الملفات على جهاز الحاسب الآلي.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس السادس: مشاركة المعلومات (8 أسئلة)
+      { lesson: "و1 - الدرس 6", q: "تُعتبر مشاركة المعلومات عبر شبكة الإنترانت (Intranet):", options: ["أقل أماناً", "أكثر أماناً", "غير موثوقة", "خطيرة دائماً"], answer: 1 },
+      { lesson: "و1 - الدرس 6", q: "تُعتبر مشاركة المعلومات عبر شبكة الإنترنت (Internet):", options: ["أكثر أماناً من الإنترانت", "أقل أماناً من الإنترانت", "مقتصرة على العائلة", "مغلقة تماماً"], answer: 1 },
+      { lesson: "و1 - الدرس 6", q: "برنامج الجداول الحسابية الذي يساعدنا في تنظيم الأرقام وإجراء العمليات الحسابية هو:", options: ["الرسام", "مايكروسوفت إكسل (MS Excel)", "مكافح الفيروسات", "نظام التشغيل"], answer: 1 },
+      { lesson: "و1 - الدرس 6", q: "لإنشاء صيغة حسابية بسيطة داخل برنامج مايكروسوفت إكسل (Excel) نبدأ بكتابة علامة:", options: ["+", "=", "@", "&"], answer: 1 },
+      { lesson: "و1 - الدرس 6", q: "لجمع القيم الموجودة في الخليتين A8 و B8 نكتب الصيغة:", options: ["=A8-B8", "=A8+B8", "=A8+B9", "A8+B8"], answer: 1 },
+      { lesson: "و1 - الدرس 6", q: "لجمع القيم الموجودة في الأعمدة A و B و C بالصف رقم 3 نكتب الصيغة:", options: ["=A3+B3+C3", "=A1+B2+C3", "=A3+A2+A1", "=A3-B3-C3"], answer: 0 },
+      { lesson: "و1 - الدرس 6", q: "يجب مشاركة معلوماتك الشخصية مثل عنوان منزلك ورقم هاتفك مع الجميع على الإنترنت.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و1 - الدرس 6", q: "يمكنك ترتيب المعلومات أبجدياً في برنامج إكسل من تبويب بيانات (Data) ثم فرز (Sort).", options: ["صح", "خطأ"], answer: 0 },
+
+      // ==================== الوحدة الثانية: احتياطات الأمن والسلامة الرقمية (50 سؤالاً) ====================
+      // الدرس الأول: أساليب حماية البيانات والمعلومات (9 أسئلة)
+      { lesson: "و2 - الدرس 1", q: "كلما قلّت المعلومات الشخصية التي تنشرها عبر الإنترنت، ........... فرص سرقتها:", options: ["زادت", "قلّت", "تساوت", "لم تتأثر"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "البرنامج الذي يساعد على اكتشاف الفيروسات وإزالتها من أجهزتك هو:", options: ["برنامج الرسام", "برنامج مكافحة الفيروسات", "برنامج الجداول", "متصفح الإنترنت"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "تُعد ........... خياراً ممتازاً للنسخ الاحتياطي لأنها توفر مساحة أكبر وتحفظ الملفات من الفيروسات:", options: ["الطابعات", "الأقراص الصلبة الخارجية", "الميكروفونات", "الشاشات"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "تتضمن تحديثات الأجهزة غالباً ........... تسد الثغرات التي قد يستغلها القراصنة:", options: ["ألعاباً جديدة", "تحديثات أمنية", "إعلانات تجارية", "صوراً شخصية"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "لحماية حساباتك عبر الإنترنت يجب استخدام كلمات مرور:", options: ["سهلة وقصيرة", "قوية وفريدة", "متشابهة لكل الحسابات", "تاريخ ميلادك فقط"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "يمكن عمل نسخ احتياطي لبياناتك تلقائياً عبر تطبيق، أو يدوياً باستخدام:", options: ["لوحة المفاتيح", "وحدة ذاكرة فلاش أو قرص صلب خارجي", "السماعات", "الفأرة"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "لا يهم عمل نسخ احتياطية من الملفات المهمة منعاً لاحتمالية فقدانها.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و2 - الدرس 1", q: "يستخدم قراصنة الحاسب الآلي معلوماتك الشخصية لاقتحام نظام الكمبيوتر الخاص بك.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 1", q: "تحديث أجهزتك باستمرار يساعدك في مواجهة المخاطر المحتملة عبر الإنترنت.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس الثاني: إدارة كلمات المرور (9 أسئلة)
+      { lesson: "و2 - الدرس 2", q: "إرسال رسائل بريد إلكتروني مزيفة تبدو حقيقية لسرقة بياناتك الشخصية يُسمى:", options: ["النسخ الاحتياطي", "التصيد الإلكتروني (Phishing)", "الفرز", "التحديث الأمني"], answer: 1 },
+      { lesson: "و2 - الدرس 2", q: "التصيد الذي يتم عبر الرسائل النصية على الهاتف يُسمى:", options: ["Smishing", "HDMI", "LAN", "Excel"], answer: 0 },
+      { lesson: "و2 - الدرس 2", q: "من علامات التحذير الدالة على هجمات التصيد الاحتيالي:", options: ["خلو الرسالة من الأخطاء", "وجود أخطاء إملائية أو نحوية", "أن تكون من معلمك", "عدم طلب أي بيانات"], answer: 1 },
+      { lesson: "و2 - الدرس 2", q: "البرنامج الذي ينشئ لك كلمات مرور فريدة ويفحص قوتها يُسمى:", options: ["برنامج الرسام", "مدير كلمات المرور", "المتصفح", "مشغل الفيديو"], answer: 1 },
+      { lesson: "و2 - الدرس 2", q: "المصادقة متعددة العوامل (MFA) تتطلب ........... من وسائل التحقق:", options: ["عاملاً واحداً فقط", "عاملين أو أكثر", "صفر من العوامل", "كلمة مرور سهلة"], answer: 1 },
+      { lesson: "و2 - الدرس 2", q: "في المصادقة متعددة العوامل (MFA)، تُعد كلمة المرور عاملاً يعرفه المستخدم، بينما الرمز المرسل للهاتف عاملاً:", options: ["يمتلكه المستخدم", "يعرفه القراصنة", "غير مؤقت", "ضاراً"], answer: 0 },
+      { lesson: "و2 - الدرس 2", q: "يمكن للمخترق إرسال فيروس إلى جميع العناوين في بريدك الإلكتروني إذا عرف عنوان بريدك وكلمة المرور.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 2", q: "يُفضل الاشتراك في المواقع الإلكترونية التي تطلب منك الكثير من المعلومات الشخصية.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و2 - الدرس 2", q: "المصادقة متعددة العوامل (MFA) تعزز أمان حساباتك الرقمية.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس الثالث: طرق التعامل مع المواقع الإلكترونية الاحتيالية (8 أسئلة)
+      { lesson: "و2 - الدرس 3", q: "تعتمد معظم أساليب خداع مستخدمي الإنترنت على:", options: ["الرسائل الوهمية التي تدّعي الفوز بجوائز", "الرسائل الرسمية المعروفة", "البرامج المكتبية", "برنامج الرسام"], answer: 0 },
+      { lesson: "و2 - الدرس 3", q: "مواقع برمجيات التخويف (Scareware) تُعتبر من المواقع:", options: ["الموثوقة", "التعليمية", "الاحتيالية", "العلمية"], answer: 2 },
+      { lesson: "و2 - الدرس 3", q: "في حال وقعت ضحية لأحد المواقع الإلكترونية الاحتيالية:", options: ["يجب الإبلاغ عن الأمر", "يجب الوثوق بالموقع", "يجب التعامل معهم أكثر", "لا تخبر أحداً"], answer: 0 },
+      { lesson: "و2 - الدرس 3", q: "الخطوة الأولى التي تتبعها المواقع الاحتيالية لخداعك هي:", options: ["الاستغلال", "الإغراء بشيء يجذب انتباهك", "الإصلاح", "الإبلاغ"], answer: 1 },
+      { lesson: "و2 - الدرس 3", q: "يتكون عنوان الموقع الإلكتروني (URL) من ثلاثة أجزاء رئيسية هي:", options: ["البروتوكول واسم المورد ومسار الملف", "اسم الطالب ورقم هاتفه وعنوانه", "حجم الشاشة", "نوع الفأرة"], answer: 0 },
+      { lesson: "و2 - الدرس 3", q: "في حالة الوقوع ضحية لاحتيال إلكتروني، يمكنك إبلاغ أحد أفراد أسرتك أو معلمك أو:", options: ["خط مساعدة الأطفال أو إدارة مكافحة جرائم الإنترنت", "أحد الغرباء", "نفس الموقع الاحتيالي", "تجاهل الأمر"], answer: 0 },
+      { lesson: "و2 - الدرس 3", q: "الموقع الإلكتروني الموثوق توجد به أخطاء إملائية كثيرة.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و2 - الدرس 3", q: "برمجيات التخويف تتضمن تحذيرات مزيفة حول وجود مشكلة ما في الحاسب الآلي.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس الرابع: حقوق النشر (8 أسئلة)
+      { lesson: "و2 - الدرس 4", q: "الرمز الدولي لحقوق النشر هو:", options: ["حرف C حوله دائرة (©)", "رمز #", "رمز $", "رمز @"], answer: 0 },
+      { lesson: "و2 - الدرس 4", q: "الأعمال التي مضى على وفاة صاحبها ........... عاماً في مصر لا تشملها حقوق النشر:", options: ["5", "10", "50", "100"], answer: 2 },
+      { lesson: "و2 - الدرس 4", q: "رخصة ........... تسمح باستخدام بعض الأعمال الإبداعية مجاناً:", options: ["المشاع الإبداعي (Creative Commons)", "برمجيات التخويف", "التصيد الإلكتروني", "الفيروسات"], answer: 0 },
+      { lesson: "و2 - الدرس 4", q: "الملكية العامة والمشاع الإبداعي:", options: ["لا تخضع لحقوق النشر", "تخضع لحقوق النشر", "لا تستخدم أبداً", "ممنوعة قانونياً"], answer: 0 },
+      { lesson: "و2 - الدرس 4", q: "جميع الأعمال التالية لا تغطيها حقوق النشر ما عدا:", options: ["أعمال الملكية العامة", "الأعمال الحاصلة على رمز حقوق النشر", "أعمال مر عليها 50 عاماً", "الوقائع والحقائق"], answer: 1 },
+      { lesson: "و2 - الدرس 4", q: "قانون حقوق النشر يحمي المحتوى المطبوع والرقمي على حد سواء.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 4", q: "عند استخدام الصور المشمولة بحقوق النشر لا يجب ذكر رابط النسخة الأصلية أو اسم المنشئ.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و2 - الدرس 4", q: "المشاع الإبداعي هو أن يعطي صاحب العمل الإبداعي الإذن بإعادة استخدام عمله في أي وقت.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس الخامس: الأمن الوقائي وانتقاء المصادر الرقمية (8 أسئلة)
+      { lesson: "و2 - الدرس 5", q: "الإجراءات والتدابير التي يتم اتخاذها مسبقاً لحمايتك من المخاطر الرقمية تُعرف بـ:", options: ["البرمجيات الخبيثة", "برمجيات التخويف", "الأمن الوقائي", "البصمة الرقمية"], answer: 2 },
+      { lesson: "و2 - الدرس 5", q: "الحقائق (Facts) هي عبارات:", options: ["لا يمكن إثباتها", "تعتمد على الآراء فقط", "لا يمكن برهنتها", "يمكن إثباتها"], answer: 3 },
+      { lesson: "و2 - الدرس 5", q: "الآراء (Opinions) هي وجهات نظر شخصية:", options: ["تحتمل الجدل ويمكن الاختلاف حولها", "ثابتة لا يمكن تغييرها", "ناتجة عن بحث وقابلة للإثبات", "يتفق عليها الجميع دائماً"], answer: 0 },
+      { lesson: "و2 - الدرس 5", q: "عند إجراء بحث، يُفضل فحص عنوان الموقع والتأكد من وجود ........... بجوار الرابط:", options: ["علامة القفل", "إعلان مجاني", "أخطاء إملائية", "رسالة تحذيرية مزيفة"], answer: 0 },
+      { lesson: "و2 - الدرس 5", q: "للحصول على مواقع رقمية موثوقة يفضل اتباع المواقع المقترحة من معلمك مثل بنك المعرفة المصري.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 5", q: "يجب استخدام مصادر متعددة أثناء بحثك لضمان معرفتك بكل الحقائق المهمة.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 5", q: "الحقائق تستند إلى وجهات نظر الشخص وخبراته ومعتقداته الشخصية.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و2 - الدرس 5", q: "نستخدم المخططات والجداول والخرائط للحصول على حقائق يمكن قياسها.", options: ["صح", "خطأ"], answer: 0 },
+
+      // الدرس السادس: توثيق المعلومات (8 أسئلة)
+      { lesson: "و2 - الدرس 6", q: "إذا نسخت أي كلمات حرفياً من مصدر، يجب وضعها بين:", options: ["علامتي اقتباس « »", "قوسين فارغين", "علامتي تعجب", "نقطتين"], answer: 0 },
+      { lesson: "و2 - الدرس 6", q: "تغيير بعض المفردات وترتيب الأفكار وبناء الجمل بأسلوبك الخاص يُسمى:", options: ["إعادة صياغة النص", "النسخ الحرفي", "القرصنة", "التصيد الإلكتروني"], answer: 0 },
+      { lesson: "و2 - الدرس 6", q: "في نهاية التقرير البحثي، نضع قائمة بالمراجع في صفحة تُسمى:", options: ["الأعمال المقتبس منها", "المقدمة", "الغلاف", "الفهرس فقط"], answer: 0 },
+      { lesson: "و2 - الدرس 6", q: "عندما يكون المصدر مقطع فيديو على يوتيوب، فإن المؤلف يُعد:", options: ["اسم من قام برفع (تحميل) الفيديو", "اسم المشاهد", "اسم المبرمج", "اسم المتصفح"], answer: 0 },
+      { lesson: "و2 - الدرس 6", q: "إذا كان للمصدر عبر الإنترنت رابط دائم (Permalink) فيُفضل استخدامه بدلاً من عنوان الموقع العادي.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 6", q: "في بداية التقرير البحثي يتم إدراج المصادر في صفحة قائمة الأعمال المقتبس منها.", options: ["صح", "خطأ"], answer: 1 },
+      { lesson: "و2 - الدرس 6", q: "عندما تقتبس قولاً ما يجب تحديد مصدره وسبب استخدامه.", options: ["صح", "خطأ"], answer: 0 },
+      { lesson: "و2 - الدرس 6", q: "تُرتب قائمة المراجع ترتيباً أبجدياً بحسب اسم عائلة المؤلف أو بحسب العنوان إذا لم يكن هناك مؤلف.", options: ["صح", "خطأ"], answer: 0 }
+    ];
+
+    let studentName = "";
+    let startTime = null;
+    let secondsElapsed = 0;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return h > 0 ? `${String(h).padStart(2, '0')}:${m}:${s}` : `${m}:${s}`;
+    }
+
+    function formatArabicDuration(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const parts = [];
+      if (h > 0) parts.push(`${h} ساعة`);
+      if (m > 0) parts.push(`${m} دقيقة`);
+      if (s > 0 || parts.length === 0) parts.push(`${s} ثانية`);
+      return parts.join(" و ");
+    }
+
+    function getGrade(percent) {
+      if (percent >= 90) return "التقدير: ممتاز";
+      if (percent >= 80) return "التقدير: جيد جداً";
+      if (percent >= 65) return "التقدير: جيد";
+      if (percent >= 50) return "التقدير: مقبول";
+      return "التقدير: يحتاج مراجعة";
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById("studentName").value.trim();
+      if (nameInput.length < 3) {
+        alert("من فضلك اكتب اسمك بالكامل أولاً!");
+        return;
+      }
+      studentName = nameInput;
+      startTime = Date.now();
+      document.getElementById("displayStudentName").textContent = studentName;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+
+      renderQuestions();
+
+      timerInterval = setInterval(() => {
+        secondsElapsed = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("timer").textContent = formatTime(secondsElapsed);
+      }, 1000);
+    }
+
+    function updateProgress() {
+      const answered = document.querySelectorAll('#quizForm input[type="radio"]:checked').length;
+      document.getElementById("answeredCount").textContent = answered;
+      const pct = Math.round((answered / questions.length) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      questions.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "question-box";
+
+        let optionsHtml = "";
+        item.options.forEach((opt, optIdx) => {
+          optionsHtml += `
+            <label>
+              <input type="radio" name="q${index}" value="${optIdx}" onchange="updateProgress()" required />
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+
+        div.innerHTML = `
+          <div class="question-title">
+            <span class="badge">${item.lesson}</span>
+            ${index + 1}. ${item.q}
+          </div>
+          <div class="options">${optionsHtml}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById("quizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearInterval(timerInterval);
+      secondsElapsed = Math.floor((Date.now() - startTime) / 1000);
+
+      let score = 0;
+      const mistakes = [];
+
+      questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const userChoice = selected ? parseInt(selected.value, 10) : -1;
+        if (userChoice === item.answer) {
+          score++;
+        } else {
+          mistakes.push({
+            number: index + 1,
+            lesson: item.lesson,
+            q: item.q,
+            userAns: userChoice === -1 ? "لم تتم الإجابة" : item.options[userChoice],
+            correctAns: item.options[item.answer]
+          });
+        }
+      });
+
+      const total = questions.length;
+      const percent = Math.round((score / total) * 100);
+      const timeStr = formatTime(secondsElapsed);
+      const timeArabic = formatArabicDuration(secondsElapsed);
+      const gradeStr = getGrade(percent);
+
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("resStudentName").textContent = studentName;
+      document.getElementById("resScore").textContent = `${score} / ${total}`;
+      document.getElementById("resPercent").textContent = `النسبة المئوية: ${percent}%`;
+      document.getElementById("resGrade").textContent = gradeStr;
+      document.getElementById("resTime").textContent = `المدة المستغرقة: ${timeArabic} (${timeStr})`;
+
+      const mistakesContainer = document.getElementById("mistakesContainer");
+      if (mistakes.length === 0) {
+        mistakesContainer.innerHTML = `
+          <div style="text-align:center; padding: 18px; color: var(--success); font-weight: bold; font-size: 1.25rem;">
+            ممتاز جداً! إجاباتك كلها صحيحة (100/100) بدون أي أخطاء.
+          </div>
+        `;
+      } else {
+        mistakesContainer.innerHTML = mistakes.map(m => `
+          <div class="mistake-item">
+            <p><strong>(${m.lesson}) س${m.number}:</strong> ${m.q}</p>
+            <p>إجابتك: <span class="user-ans">${m.userAns}</span></p>
+            <p>الإجابة الصحيحة: <span class="correct-ans">${m.correctAns}</span></p>
+          </div>
+        `).join("");
+      }
+
+      const msg =
+        `السلام عليكم أ / محمد حمدي\n` +
+        `نتيجة امتحان المنهج الكامل (100 سؤال) - الصف الخامس الابتدائي\n` +
+        `اسم الطالب: ${studentName}\n` +
+        `الدرجة: ${score} من ${total} (${percent}%)\n` +
+        `${gradeStr}\n` +
+        `عدد الأخطاء: ${mistakes.length}\n` +
+        `المدة المستغرقة: ${timeArabic} (${timeStr})`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("whatsappBtn").href = waUrl;
+    });
+  </script>
+</body>
+</html>
